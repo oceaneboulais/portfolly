@@ -3975,7 +3975,8 @@ return Plotly;
     <button data-layout="grid">Paper figure: 3&times;2 plots, rotate each</button>
     <button data-layout="side">Train | Eval side by side</button>
     <button data-layout="combined">All points together</button>
-    <button data-layout="click" class="on">Click a point &rarr; spectrogram</button></div>
+    <button data-layout="click" class="on">Click a point &rarr; spectrogram</button>
+    <button data-layout="figure">Original vs. revised labels (static figure)</button></div>
 </div>
 <div id="umap-mode" class="umap-hint" style="display:none"></div>
 <div id="umap-lost"></div>
@@ -3996,6 +3997,11 @@ return Plotly;
   </div>
   <div id="umap-hint" class="umap-hint"></div>
   <div id="umap-train-eval" class="plotly-graph-div" style="width:100%;"></div>
+</div>
+
+<div id="umap-panel-figure" style="display:none">
+  <div class="umap-hint">Training and evaluation UMAPs, each coloured by the original (pre-review) labels and by the revised (post-review) labels; rows are three rotated views. Red = CD, blue = OT. Same embedding in every column; only the labels differ.</div>
+  <a href="interactive_whale_calls_3d_labels_figure.png" target="_blank"><img src="interactive_whale_calls_3d_labels_figure.png" alt="Twelve-panel UMAP: training and evaluation, original and revised labels" style="width:100%;height:auto;display:block" loading="lazy"></a>
 </div>
 
 <div id="umap-panel-click">
@@ -4773,6 +4779,14 @@ return Plotly;
     current = name;
     document.getElementById("umap-panel-overview").style.display = name === "overview" ? "" : "none";
     document.getElementById("umap-panel-click").style.display = name === "click" ? "" : "none";
+    document.getElementById("umap-panel-figure").style.display = name === "figure" ? "" : "none";
+    if (name === "figure") {
+      document.querySelectorAll("#umap-modes [data-layout]").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-layout") === "figure");
+      });
+      renderNote();
+      return;
+    }
     if (name === "overview" && !A) A = initOverview(layout);
     else if (name === "click" && !B) { B = initClick();  }
     else Plotly.Plots.resize((name === "click" ? B : A).gd);
@@ -4785,7 +4799,7 @@ return Plotly;
   document.querySelectorAll("#umap-modes [data-layout]").forEach(function (b) {
     b.addEventListener("click", function () {
       var m = b.getAttribute("data-layout");
-      if (m === "click") { showTab("click"); return; }
+      if (m === "click" || m === "figure") { showTab(m); return; }
       showTab("overview", m);
       A.show(m);   // does nothing when the overview was just created in this layout
     });
@@ -4801,7 +4815,8 @@ return Plotly;
 
   // The page opens on the click tab; ?tab=grid|side|combined opens one of the overview layouts instead.
   var START = QS.get("tab");
-  if (START === "grid" || START === "side" || START === "combined") showTab("overview", START);
+  if (START === "figure") showTab("figure");
+  else if (START === "grid" || START === "side" || START === "combined") showTab("overview", START);
   else showTab("click");
 })();
 </script>
