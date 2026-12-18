@@ -15,7 +15,7 @@
 
   <style>
     :root {
-      --accent: #99cccc;
+      --accent: #0a5275;
       --text-on-media: #ffffff;
       --overlay: rgba(0,0,0,0.28);
       --overlay-hover: rgba(0,0,0,0.45);
@@ -33,33 +33,36 @@
     }
 
     a { color: var(--accent); text-decoration: none; }
-    a:hover { color: grey; }
+    a:hover { color: #063a55; text-decoration: underline; }
 
     /* Top bar */
     .topbar {
       position: fixed; inset: 0 0 auto 0;
       height: var(--navbar-h);
-      background: #f8f9fa;
+      background: transparent;
       display: flex; align-items: center; justify-content: flex-end;
       padding: 0 12px; gap: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       z-index: 1000;
     }
-    .topbar a.icon { color:#111; font-size:16px; padding:6px 8px; border-radius:6px; }
-    .topbar a.icon:hover { background: rgba(0,0,0,0.06); }
+    .topbar a.icon { color: var(--accent); font-size:16px; padding:6px 8px; border-radius:6px; text-shadow: 0 0 6px rgba(255,255,255,0.8); }
+    .topbar a.icon:hover { color: #063a55; background: rgba(255,255,255,0.35); }
 
     /* Layout */
-    .container { max-width: 1100px; margin: 0 auto; padding: calc(var(--navbar-h) + 16px) 16px 24px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: calc(var(--navbar-h) + 16px) 16px 24px; }
     .layout { display: flex; gap: 24px; align-items: flex-start; }
     .main { flex: 1 1 60%; min-width: 0; }
-    .aside { flex: 0 0 340px; position: sticky; top: calc(var(--navbar-h) + 12px); }
+    .aside { flex: 0 0 620px; position: sticky; top: calc(var(--navbar-h) + 12px); }
+    @media (min-width: 1200px) { .roles { white-space: nowrap; } }
+    @media (max-width: 1200px) { .aside { flex-basis: 340px; } }
     @media (max-width: 980px) { .layout { flex-direction: column; } .aside { position: static; width: 100%; } }
 
     .intro-card {
       border: 1px solid rgba(0,0,0,0.08);
       border-radius: 12px;
       padding: 16px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.55);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
       box-shadow: 0 6px 18px rgba(0,0,0,0.06);
     }
     .intro-header { display: flex; align-items:center; gap:12px; margin-bottom: 8px; }
@@ -71,7 +74,7 @@
       margin-top: 10px;
       width: 100%;
       padding: 8px 10px;
-      background: #f2f6f6;
+      background: rgba(242, 246, 246, 0.6);
       border: 1px solid rgba(0,0,0,0.08);
       border-radius: 8px;
       cursor: pointer;
@@ -164,6 +167,45 @@
     .modal-body { display:flex; gap:16px; align-items:flex-start; }
     .modal-avatar { width:150px; height:150px; object-fit:cover; border-radius:50%; }
 
+    /* Caustic ocean light */
+    html { background: #bfe3ea; }
+    body { background: transparent; }
+    #caustics {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, #d9f1f3 0%, #bfe3ea 60%, #a9d6e0 100%);
+    }
+
+    /* Kelp-strand mode: projects stack into one long, swaying strand */
+    .kelp-mode .circle-grid { grid-template-columns: 1fr; gap: 18px; justify-items: center; }
+    .kelp-mode .project { position: relative; max-width: 360px; text-align: center; }
+    .side-controls {
+      position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 900;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .side-controls .pill {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 8px 6px; border: 1px solid rgba(0,0,0,0.12); border-radius: 18px;
+      background: rgba(255,255,255,0.75); color: #2d6a45; font: 12px monospace;
+    }
+    .kelp-toggle { cursor: pointer; }
+    .visc-box { position: relative; width: 22px; height: 96px; }
+    .visc-box input {
+      position: absolute; left: 50%; top: 50%; width: 96px; height: 22px; margin: 0;
+      transform: translate(-50%, -50%) rotate(-90deg); accent-color: #3e8254; cursor: pointer;
+    }
+    .kelp-toggle .track {
+      position: relative; width: 22px; height: 40px; border-radius: 11px; background: #b9c9c4;
+      transition: background 200ms ease;
+    }
+    .kelp-toggle .knob {
+      position: absolute; left: 2px; bottom: 2px; width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); transition: transform 200ms ease;
+    }
+    .kelp-toggle[aria-checked="true"] .track { background: #3e8254; }
+    .kelp-toggle[aria-checked="true"] .knob { transform: translateY(-18px); }
+    .kelp-toggle:focus-visible { outline: 2px solid #3e8254; outline-offset: 2px; }
+
     /* Fish school animation */
     .fish-school {
       position: fixed;
@@ -180,7 +222,7 @@
       position: absolute;
       font-family: monospace;
       font-size: 14px;
-      color: rgba(153, 204, 204, 0.7);
+      color: rgba(46, 125, 140, 0.7);
       animation: swim linear infinite;
       opacity: 0;
     }
@@ -191,16 +233,16 @@
       }
     }
     
-    .fish:nth-child(1) { top: 20%; font-size: 14px; animation-duration: 50s; animation-delay: 0s; }
-    .fish:nth-child(2) { top: 25%; font-size: 9px; animation-duration: 56s; animation-delay: 4s; }
-    .fish:nth-child(3) { top: 22%; font-size: 11px; animation-duration: 60s; animation-delay: 8s; }
-    .fish:nth-child(4) { top: 65%; font-size: 17px; animation-duration: 52s; animation-delay: 12s; }
-    .fish:nth-child(5) { top: 70%; font-size: 8px; animation-duration: 64s; animation-delay: 16s; }
-    .fish:nth-child(6) { top: 67%; font-size: 12px; animation-duration: 58s; animation-delay: 20s; }
-    .fish:nth-child(7) { top: 33%; font-size: 10px; animation-duration: 62s; animation-delay: 24s; }
-    .fish:nth-child(8) { top: 45%; font-size: 16px; animation-duration: 66s; animation-delay: 28s; }
-    .fish:nth-child(9) { top: 55%; font-size: 8px; animation-duration: 54s; animation-delay: 32s; }
-    .fish:nth-child(10) { top: 78%; font-size: 13px; animation-duration: 60s; animation-delay: 36s; }
+    .fish:nth-child(1) { top: 20%; font-size: 28px; animation-duration: 50s; animation-delay: 0s; }
+    .fish:nth-child(2) { top: 25%; font-size: 6px; animation-duration: 56s; animation-delay: 4s; }
+    .fish:nth-child(3) { top: 22%; font-size: 7px; animation-duration: 60s; animation-delay: 8s; }
+    .fish:nth-child(4) { top: 65%; font-size: 36px; animation-duration: 52s; animation-delay: 12s; }
+    .fish:nth-child(5) { top: 70%; font-size: 6px; animation-duration: 64s; animation-delay: 16s; }
+    .fish:nth-child(6) { top: 67%; font-size: 20px; animation-duration: 58s; animation-delay: 20s; }
+    .fish:nth-child(7) { top: 33%; font-size: 7px; animation-duration: 62s; animation-delay: 24s; }
+    .fish:nth-child(8) { top: 45%; font-size: 30px; animation-duration: 66s; animation-delay: 28s; }
+    .fish:nth-child(9) { top: 55%; font-size: 6px; animation-duration: 54s; animation-delay: 32s; }
+    .fish:nth-child(10) { top: 78%; font-size: 24px; animation-duration: 60s; animation-delay: 36s; }
 
     @keyframes swim {
       0% {
@@ -235,20 +277,20 @@
       position: absolute;
       font-family: monospace;
       font-size: 14px;
-      color: rgba(153, 204, 204, 0.65);
+      color: rgba(46, 125, 140, 0.65);
       animation: swim-rtl linear infinite;
       opacity: 0;
     }
     @media (max-width: 576px) { .fish-rtl { font-size: 12px; } }
 
-    .fish-rtl:nth-child(1) { top: 74%; font-size: 13px; animation-duration: 58s; animation-delay: 6s; }
-    .fish-rtl:nth-child(2) { top: 80%; font-size: 8px; animation-duration: 48s; animation-delay: 22s; }
-    .fish-rtl:nth-child(3) { top: 77%; font-size: 17px; animation-duration: 66s; animation-delay: 14s; }
-    .fish-rtl:nth-child(4) { top: 85%; font-size: 10px; animation-duration: 54s; animation-delay: 34s; }
-    .fish-rtl:nth-child(5) { top: 38%; font-size: 9px; animation-duration: 60s; animation-delay: 10s; }
-    .fish-rtl:nth-child(6) { top: 50%; font-size: 15px; animation-duration: 64s; animation-delay: 26s; }
-    .fish-rtl:nth-child(7) { top: 60%; font-size: 8px; animation-duration: 52s; animation-delay: 18s; }
-    .fish-rtl:nth-child(8) { top: 90%; font-size: 12px; animation-duration: 56s; animation-delay: 30s; }
+    .fish-rtl:nth-child(1) { top: 74%; font-size: 26px; animation-duration: 58s; animation-delay: 6s; }
+    .fish-rtl:nth-child(2) { top: 80%; font-size: 6px; animation-duration: 48s; animation-delay: 22s; }
+    .fish-rtl:nth-child(3) { top: 77%; font-size: 34px; animation-duration: 66s; animation-delay: 14s; }
+    .fish-rtl:nth-child(4) { top: 85%; font-size: 7px; animation-duration: 54s; animation-delay: 34s; }
+    .fish-rtl:nth-child(5) { top: 38%; font-size: 6px; animation-duration: 60s; animation-delay: 10s; }
+    .fish-rtl:nth-child(6) { top: 50%; font-size: 32px; animation-duration: 64s; animation-delay: 26s; }
+    .fish-rtl:nth-child(7) { top: 60%; font-size: 6px; animation-duration: 52s; animation-delay: 18s; }
+    .fish-rtl:nth-child(8) { top: 90%; font-size: 22px; animation-duration: 56s; animation-delay: 30s; }
 
     @keyframes swim-rtl {
       0%   { left: calc(100% + 100px); opacity: 0; transform: translateY(0px); }
@@ -260,123 +302,117 @@
       100% { left: -100px; opacity: 0; transform: translateY(0px); }
     }
 
-    /* Side ASCII kelp decorations — tip at top, holdfast at bottom of viewport */
-    .kelp-side, .kelp-side-short, .kelp-side-left {
-      position: fixed;
-      top: var(--navbar-h);
-      height: calc(100vh - var(--navbar-h));
-      overflow: hidden;
-      font-family: monospace;
-      font-size: 9px;
-      pointer-events: none;
-      z-index: 0;
-      white-space: pre;
-      display: none;
-      user-select: none;
+    body.hide-captions .project .caption { display: none; }
+
+    /* Aquarium seabed: rises into view as the page is scrolled to the bottom */
+    #depth {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+      background: linear-gradient(180deg, rgba(20,90,110,0) 30%, rgba(20,90,110,0.38) 100%);
     }
-    /* Tall right kelp — 76 lines × line-height fills exactly 100vh */
-    .kelp-side {
-      right: 12px;
-      line-height: calc((100vh - var(--navbar-h)) / 76);
-      color: rgba(62, 130, 84, 0.55);
-      text-align: right;
-      transform-origin: bottom right;
-      animation: kelp-sway 4.5s ease-in-out infinite;
+    .seabed { position: fixed; left: 0; right: 0; bottom: 0; height: 42vh; z-index: -1; pointer-events: none; }
+    .seabed-layer { position: absolute; inset: 0; will-change: transform; transform: translateY(100%); }
+    .seabed pre {
+      position: absolute; margin: 0; font-family: monospace; line-height: 1.05; white-space: pre;
+      user-select: none; font-size: clamp(9px, 1.5vw, 15px);
     }
-    /* Shorter right kelp — 44 lines, wider spacing so it also spans full height */
-    .kelp-side-short {
-      right: 58px;
-      line-height: calc((100vh - var(--navbar-h)) / 44);
-      color: rgba(62, 130, 84, 0.34);
-      text-align: right;
-      transform-origin: bottom right;
-      animation: kelp-sway 3.7s ease-in-out infinite;
-      animation-delay: 0.9s;
+    .seabed .sand { left: 0; font-size: clamp(9px, 1.4vw, 14px); color: rgba(176, 140, 82, 0.9); }
+    .seabed .rock { color: rgba(96, 92, 84, 0.85); }
+    .seabed .plant { color: rgba(46, 130, 80, 0.85); transform-origin: 50% 100%; animation: plant-sway 5s ease-in-out infinite; }
+    .seabed .castle { color: rgba(140, 120, 84, 0.9); }
+    .seabed .chest { color: rgba(128, 82, 40, 0.9); }
+    .seabed .far { opacity: 0.55; }
+    .seabed .bubbler { position: absolute; width: 1px; height: 1px; }
+    .seabed .bubbler span {
+      position: absolute; left: 0; bottom: 0; font: 12px monospace; color: rgba(255,255,255,0.9);
+      opacity: 0; animation: bubble-rise 6s ease-in infinite;
     }
-    /* Left kelp (mirrored) — 76 lines × line-height fills exactly 100vh */
-    .kelp-side-left {
-      left: 12px;
-      line-height: calc((100vh - var(--navbar-h)) / 76);
-      color: rgba(62, 130, 84, 0.5);
-      text-align: left;
-      transform-origin: bottom left;
-      animation: kelp-sway-left 5.1s ease-in-out infinite;
-      animation-delay: 0.4s;
+    @keyframes plant-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+    @keyframes bubble-rise {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      10% { opacity: 0.9; }
+      100% { transform: translate(14px, -55vh) scale(1.3); opacity: 0; }
     }
-    @keyframes kelp-sway {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50%       { transform: rotate(2.5deg);  }
+    @media (max-width: 640px) { .seabed .castle, .seabed .chest, .seabed .far { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .seabed .plant, .seabed .bubbler span { animation: none; } }
+
+    /* Floating, bumping project modules */
+    .project { will-change: transform; }
+
+    /* Ocean life */
+    .ocean-life {
+      position: fixed; inset: 0; pointer-events: none;
+      z-index: 1; overflow: hidden;
     }
-    @keyframes kelp-sway-left {
-      0%, 100% { transform: rotate(2.5deg); }
-      50%       { transform: rotate(-2.5deg); }
+    .critter {
+      position: absolute; left: 0; top: 0;
+      margin: 0; font-family: monospace; line-height: 1.05;
+      white-space: pre; user-select: none; will-change: transform;
     }
-    @media (min-width: 1380px) {
-      .kelp-side, .kelp-side-short, .kelp-side-left { display: block; }
-    }
-    /* Side ASCII coral — anchored to the outer walls, growing inward */
-    .coral-side {
-      position: fixed;
-      bottom: 0;
-      font-family: monospace;
-      font-size: 11px;
-      line-height: 1.05;
-      color: rgba(62, 130, 84, 0.5);
-      white-space: pre;
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-      display: none;
-    }
-    .coral-side-left  { left: 0;  text-align: left; }
-    .coral-side-right { right: 0; text-align: right; }
-    @media (min-width: 1380px) { .coral-side { display: block; } }
+
   </style>
 </head>
 
 <body>
-  <!-- Side ASCII coral framing the page from the outer walls inward -->
-  <div class="coral-side coral-side-left" aria-hidden="true">        \   |   /          
-   \ |   \  |  /   | /     
-    \|    \ | /    |/      
- \   \     \|/    /        
-  \  |\     |    /|   /    
-   \ | \  \ | /  / |  /    
- o  \|  \  \|/  /  | /  o  
- |\  |   \  |  /   |/  /|  
- | \ |    \ | /    |  / |  
- |  \|     \|/     | /  |  
-(o)  |      |      |/  (o) 
- |\  |     /|\     |   /|  
- | \ |    / | \    |  / |  
- |  \|   /  |  \   | /  |  
- |   |  /   |   \  |/   |  
- |   | /   (o)   \ |    |  
-(o)  |/     |      \|   (o)
- |   |      |       |    | 
- |   |     /|\      |    | 
-/|\ /|\   / | \    /|\  /|\</div>
-  <div class="coral-side coral-side-right" aria-hidden="true">          \   |   /        
-     \ |   \  |  /   | /   
-      \|    \ | /    |/    
-        \    \|/     /   / 
-    \   |\    |     /|  /  
-    \  | \  \ | /  / | /   
-  o  \ |  \  \|/  /  |/  o 
-  |\  \|   \  |  /   |  /| 
-  | \  |    \ | /    | / | 
-  |  \ |     \|/     |/  | 
- (o)  \|      |      |  (o)
-  |\   |     /|\     |  /| 
-  | \  |    / | \    | / | 
-  |  \ |   /  |  \   |/  | 
-  |   \|  /   |   \  |   | 
-  |    | /   (o)   \ |   | 
-(o)   |/      |     \|  (o)
- |    |       |      |   | 
- |    |      /|\     |   | 
-/|\  /|\    / | \   /|\ /|\</div>
-
+  <canvas id="caustics" aria-hidden="true"></canvas>
+  <div id="depth" aria-hidden="true"></div>
+  <div class="seabed" id="seabed" aria-hidden="true">
+    <div class="seabed-layer" id="seabed-far">
+      <pre class="rock far" style="left: 20%; bottom: 3.2em;">    ,-~~~-.
+  ,'       `.
+ (           )
+  `-._____.-'</pre>
+      <pre class="plant far" style="left: 46%; bottom: 3em;"> ) (  ) (
+(  )(  )  )
+ ) (  ) (
+(  )(  )  (
+ ) (  ) (</pre>
+      <pre class="rock far" style="right: 8%; bottom: 3.2em;">   ,-~~-.
+ ,'      `.
+(          )
+ `-......-'</pre>
+    </div>
+    <div class="seabed-layer" id="seabed-near">
+      <pre class="castle" style="left: 7%; bottom: 2.4em;">  _   _   _   _
+ | |_| |_| |_| |
+ |    _____    |
+ |   |     |   |
+ |___|  _  |___|
+     | | | |
+     |_|_|_|</pre>
+      <div class="bubbler" style="left: calc(7% + 9em); bottom: 2.6em;">
+        <span style="animation-delay: 0s">o</span><span style="animation-delay: 1.2s">O</span><span style="animation-delay: 2.4s">o</span>
+        <span style="animation-delay: 3.6s">.</span><span style="animation-delay: 4.8s">O</span>
+      </div>
+      <pre class="plant" style="left: 27%; bottom: 2.4em; animation-delay: -1s;"> ) (  ) (  )
+(  )(  )  ( (
+ ) (  ) (  )
+(  )(  )  ( (
+ ) (  ) (  )
+(  )(  )  ( (
+ ) (  ) (  )</pre>
+      <pre class="rock" style="left: 41%; bottom: 2.3em;">     ,--~~--.
+  ,-'        `-.
+ /   _      _   \
+(   (_)    (_)   )
+ `-.__________.-'</pre>
+      <pre class="chest" style="left: 58%; bottom: 2.3em;">   ,~~~~~~~~~,
+  /___________\
+  |____[ ]____|
+  |___________|</pre>
+      <pre class="plant" style="left: 76%; bottom: 2.4em; animation-delay: -3s;">  ) (   ) (
+ (  )( (  )
+  ) (   ) (
+ (  )( (  )
+  ) (   ) (
+ (  )( (  )</pre>
+      <pre class="rock" style="right: 3%; bottom: 2.3em;">  ,-~~-.
+,'      `.
+`-......-'</pre>
+      <pre class="sand" id="sand-back" style="bottom: 1.15em;"></pre>
+      <pre class="sand" id="sand-front" style="bottom: 0;"></pre>
+    </div>
+  </div>
+  <div class="ocean-life" id="ocean-life" aria-hidden="true"></div>
   <!-- Fish school: left-to-right -->
   <div class="fish-school">
     <div class="fish">><(((°></div>
@@ -403,207 +439,14 @@
     <div class="fish-rtl">&lt;°(((&#x3E;&lt;</div>
   </div>
 
-  <!-- Right side: tall ASCII kelp with holdfast -->
-  <div class="kelp-side" aria-hidden="true">    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    |
-   (|
-(((|)))
- ~~~~~</div>
-
-  <!-- Right side: shorter ASCII kelp with holdfast -->
-  <div class="kelp-side-short" aria-hidden="true">    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    }
-   /|
-  ( |
-   \|
-    |
-   (|
-(((|)))
- ~~~~~</div>
-
-  <!-- Left side: tall ASCII kelp mirrored -->
-  <div class="kelp-side-left" aria-hidden="true">{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-{
-|\
-| )
-|/
-  |
- |)
-(((|)))
-~~~~~</div>
+  <div class="side-controls">
+    <button class="kelp-toggle pill" id="kelp-toggle" role="switch" aria-checked="false" aria-label="Kelp strand mode" title="Stack projects into a drifting kelp strand"><span>kelp</span><span class="track"><span class="knob"></span></span></button>
+    <button class="kelp-toggle pill" id="caption-toggle" role="switch" aria-checked="true" aria-label="Show project titles" title="Show or hide the text under each project"><span>text</span><span class="track"><span class="knob"></span></span></button>
+    <div class="pill" title="Water viscosity: thin (bottom) to syrupy (top)">
+      <div class="visc-box"><input type="range" id="visc" min="0.3" max="3" step="0.05" value="1" aria-label="Water viscosity"></div>
+      <span>visc</span>
+    </div>
+  </div>
 
   <!-- Top bar -->
   <div class="topbar">
@@ -798,6 +641,355 @@
         </div>
       </main>
 <script>
+/* Ocean ambience: caustic light, diverse ASCII sea life, puffball-floating projects */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Caustics ---- */
+  var cv = document.getElementById('caustics');
+  var cctx = cv.getContext('2d');
+  var CW, CH, img, SC = innerWidth < 700 ? 12 : 7;
+  function sizeCaustics() {
+    CW = Math.ceil(innerWidth / SC); CH = Math.ceil(innerHeight / SC);
+    cv.width = CW; cv.height = CH;
+    img = cctx.createImageData(CW, CH);
+  }
+  function drawCaustics(t) {
+    var d = img.data, i = 0, x, y, u, v, a, b, c, w, l;
+    for (y = 0; y < CH; y++) {
+      for (x = 0; x < CW; x++) {
+        u = x * 0.09; v = y * 0.09;
+        a = Math.sin(u * 1.3 + Math.sin(v * 0.9 + t * 0.6) * 1.5 + t * 0.5);
+        b = Math.sin(v * 1.1 + Math.sin(u * 0.7 - t * 0.5) * 1.7 - t * 0.4);
+        c = Math.sin((u + v) * 0.8 + a * 1.2 + t * 0.3);
+        w = (a + b + c) / 3;
+        l = 1 - Math.abs(w); l = l * l * l * l * l * l;
+        l += 0.25 * Math.pow(1 - Math.abs(Math.sin(u * 0.9 - v * 0.6 + b * 1.4 - t * 0.35)), 8);
+        d[i++] = 255; d[i++] = 255; d[i++] = 255;
+        d[i++] = Math.min(255, l * 255 * 0.8);
+      }
+    }
+    cctx.putImageData(img, 0, 0);
+  }
+
+  /* ---- Sea life ---- */
+  var R = String.raw;
+  var SPRITES = [
+    { art: '><>', flip: true, size: [8, 12], speed: [40, 60], school: 5 },
+    { art: R`><(((°>`, flip: true, size: [9, 16], speed: [30, 50] },
+    { art: R`}=={°>`, flip: true, size: [10, 14], speed: [35, 55] },
+    { art: R`   /\
+><(  o>
+   \/`, flip: true, size: [10, 18], speed: [22, 34] },
+    { art: R` .-"-.
+( o  )>
+ '-.-'`, flip: true, size: [10, 20], speed: [14, 22] },
+    { art: R`   .-~~-.
+<(  oo  )~~~-
+   '-..-'`, flip: true, size: [11, 22], speed: [16, 26] },
+    { art: R` ,--.
+( o  )>>>>-
+ '--'`, flip: true, size: [10, 18], speed: [30, 46] },
+    { art: R` .-""-.
+(______)
+ |/|\|
+ ||| |
+  | |`, flip: false, size: [10, 22], speed: [6, 12], jelly: true },
+    { art: R`  .--.
+ ( oo )
+  )\/(
+ //||\\`, flip: false, size: [8, 14], speed: [6, 10], jelly: true },
+    { art: '-o-', flip: true, size: [7, 9], speed: [6, 12], drift: true },
+    { art: R` \|/
+-- * --
+ /|\ `, flip: false, size: [8, 14], speed: [3, 6], drift: true },
+    { art: R`~·~  ·~  ·
+ ·  ~·~ ·`, flip: true, size: [7, 10], speed: [8, 14], drift: true }
+  ];
+  var COLORS = ['#e07a5f', '#2f86a6', '#f29e38', '#7b6fd1', '#2fa58a',
+                '#d9628b', '#456fb0', '#8fa82a', '#c8553d', '#5d8aa8'];
+  var MIRROR = { '(': ')', ')': '(', '<': '>', '>': '<', '/': '\\', '\\': '/', '[': ']', ']': '[', '{': '}', '}': '{' };
+  function mirror(art) {
+    var lines = art.split('\n'), w = Math.max.apply(null, lines.map(function (l) { return l.length; }));
+    return lines.map(function (l) {
+      while (l.length < w) l += ' ';
+      return l.split('').reverse().map(function (ch) { return MIRROR[ch] || ch; }).join('');
+    }).join('\n');
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var layer = document.getElementById('ocean-life');
+  var critters = [];
+  var MAX = innerWidth < 700 ? 9 : 16;
+
+  /* Seawater physics: ambient current (wave surge + eddies), linear drag, burst-and-coast
+     tail-beat thrust for fish, jet-pulse propulsion with sinking for jellies, passive advection for plankton. */
+  var BASE_DRAG = 1.1, DRAG = 1.1, visc = 1;
+  function current(x, y, t, out) {
+    out.x = 7 * Math.sin(t * 0.35 + y * 0.006) + 3 * Math.sin(t * 0.9 + x * 0.004 + y * 0.003);
+    out.y = 3.5 * Math.sin(t * 0.5 + x * 0.005 + 1) + 1.5 * Math.cos(t * 1.3 + y * 0.01);
+  }
+  var cur = { x: 0, y: 0 };
+
+  function spawn(c, initial) {
+    var s = pick(SPRITES);
+    var kind = s.jelly ? 'jelly' : (s.drift ? 'passive' : 'fish');
+    var dir = Math.random() < 0.5 ? 1 : -1;
+    var el = c.el || (c.el = document.createElement('pre'));
+    el.className = 'critter';
+    el.textContent = (s.flip && dir < 0) ? mirror(s.art) : s.art;
+    var fs = rnd(s.size[0], s.size[1]);
+    el.style.fontSize = fs + 'px';
+    el.style.color = pick(COLORS);
+    el.style.opacity = (0.45 + (fs / 30) * 0.4).toFixed(2);
+    el.style.transformOrigin = '50% 50%';
+    var lines = el.textContent.split('\n');
+    c.s = s; c.kind = kind; c.dir = dir;
+    c.w = lines[0].length * fs * 0.6 + 20;
+    c.h = lines.length * fs * 1.05;
+    c.speed = rnd(s.speed[0], s.speed[1]);
+    c.wander = 0; c.ph = rnd(0, 6.28);
+    c.beat = rnd(0.9, 1.6) * (0.6 + c.speed / 50);
+    c.period = rnd(1.6, 2.6);
+    c.y = rnd(0.08, 0.92) * innerHeight;
+    c.x = (initial || kind !== 'fish') ? rnd(-c.w, innerWidth) : (dir > 0 ? -c.w : innerWidth + 10);
+    c.vx = kind === 'fish' ? dir * c.speed : 0;
+    c.vy = 0; c.rot = 0;
+    if (!el.parentNode) layer.appendChild(el);
+  }
+  for (var k = 0; k < MAX; k++) { var c = {}; spawn(c, true); critters.push(c); }
+
+  function stepCritters(dt, t) {
+    critters.forEach(function (c) {
+      current(c.x, c.y, t, cur);
+      var ax = 0, ay = 0, sx = 1, sy = 1;
+      if (c.kind === 'fish') {
+        c.wander += rnd(-1, 1) * 0.9 * dt;
+        c.wander = Math.max(-0.5, Math.min(0.5, c.wander));
+        if (c.y < 70) c.wander += 0.8 * dt; else if (c.y > innerHeight - 70) c.wander -= 0.8 * dt;
+        var pulse = Math.pow(Math.max(0, Math.sin(6.283 * c.beat * t + c.ph)), 2);
+        var T = BASE_DRAG * c.speed * 4 * pulse;
+        ax = c.dir * Math.cos(c.wander) * T; ay = Math.sin(c.wander) * T;
+      } else if (c.kind === 'jelly') {
+        var p = ((t / c.period) + c.ph) % 1, thrust = p < 0.25 ? Math.sin(p / 0.25 * Math.PI) : 0;
+        c.wander += rnd(-1, 1) * 0.6 * dt;
+        c.wander = Math.max(-0.6, Math.min(0.6, c.wander));
+        var J = BASE_DRAG * c.speed * 4 * 1.57 * thrust;
+        ax = Math.sin(c.wander) * J; ay = -Math.cos(c.wander) * J + 1.8 * BASE_DRAG;
+        sy = 1 - 0.16 * thrust; sx = 1 + 0.08 * thrust;
+      } else {
+        ax = rnd(-1, 1) * 3; ay = rnd(-1, 1) * 3;
+      }
+      c.vx += (ax - DRAG * (c.vx - cur.x)) * dt;
+      c.vy += (ay - DRAG * (c.vy - cur.y)) * dt;
+      c.x += c.vx * dt; c.y += c.vy * dt;
+      var target = 0;
+      if (c.kind === 'fish') target = Math.max(-0.45, Math.min(0.45, Math.atan2(c.vy, Math.abs(c.vx) + 8))) * c.dir;
+      else if (c.kind === 'jelly') target = Math.max(-0.3, Math.min(0.3, c.vx * 0.02));
+      c.rot += (target - c.rot) * Math.min(1, 3 * dt);
+      c.el.style.transform = 'translate3d(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) rotate(' +
+        c.rot.toFixed(3) + 'rad) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      var off = c.x > innerWidth + 30 || c.x < -c.w - 30;
+      if (c.kind === 'fish') { if (off) spawn(c, false); }
+      else {
+        if (off) { c.x = c.x > 0 ? -c.w : innerWidth + 10; }
+        if (c.y < -c.h - 20) c.y = innerHeight + 10; else if (c.y > innerHeight + 40) c.y = -c.h;
+      }
+    });
+  }
+
+  /* ---- Puffball project modules ---- */
+  var balls = [];
+  var MAXD = 55;
+  function initBalls() {
+    balls.forEach(function (b) { b.el.style.transform = ''; });
+    balls = [].map.call(document.querySelectorAll('.project'), function (el) {
+      var circ = el.querySelector('.project-circle'), rc = circ.getBoundingClientRect();
+      return {
+        el: el, circ: circ, ax: 0, ay: 0, r: rc.width / 2,
+        hx: rc.left + scrollX + rc.width / 2, hy: rc.top + scrollY + rc.height / 2,
+        dx: 0, dy: 0, vx: rnd(-3, 3), vy: rnd(-3, 3), ang: rnd(0, 6.28), hover: false
+      };
+    });
+    balls.forEach(function (b) {
+      if (!b.el._bound) {
+        b.el._bound = true;
+        b.el.addEventListener('mouseenter', function () { b.el._hover = true; });
+        b.el.addEventListener('mouseleave', function () { b.el._hover = false; });
+      }
+    });
+  }
+  /* Viscous-fluid drift: heavy drag, carried by a slow current, wandering heading. Contacts are elastic
+     bounces; each bounce randomly perturbs heading and adds a little sideways spin so paths stay generative. */
+  var FLOAT_BALLS = false;     // set true to let the project balls drift and bounce
+  var SPEED = 0.05;            // 1 = original drift speed
+  var CONTACT = 3, RESTITUTION = 0.85;
+  function stepBalls(dt, t) {
+    var i, j, b, o, cu = { x: 0, y: 0 };
+    /* Re-read true layout positions every frame so late layout shifts (images, fonts, resize) can't desync collisions */
+    for (i = 0; i < balls.length; i++) {
+      b = balls[i];
+      var rc = b.circ.getBoundingClientRect();
+      b.r = rc.width / 2;
+      b.hx = rc.left + scrollX + b.r - b.ax; b.hy = rc.top + scrollY + rc.height / 2 - b.ay;
+    }
+    for (i = 0; i < balls.length; i++) {
+      b = balls[i];
+      current(b.hx + b.dx, b.hy + b.dy, t * 0.6, cu);
+      b.ang += rnd(-0.8, 0.8) * dt;
+      var ax = (Math.cos(b.ang) * 2.5 + cu.x * 0.5) * SPEED - b.dx * 0.02;
+      var ay = (Math.sin(b.ang) * 2.5 + cu.y * 0.5) * SPEED - b.dy * 0.02;
+      var drag = b.el._hover ? 5 : 0.9;
+      b.vx += (ax - drag * b.vx) * dt;
+      b.vy += (ay - drag * b.vy) * dt;
+      var sp = Math.hypot(b.vx, b.vy);
+      if (sp > 4) { b.vx *= 4 / sp; b.vy *= 4 / sp; }
+      b.dx += b.vx * dt; b.dy += b.vy * dt;
+      var dist = Math.hypot(b.dx, b.dy);
+      if (dist > MAXD) { b.dx *= MAXD / dist; b.dy *= MAXD / dist; }
+    }
+    for (var pass = 0; pass < 12; pass++) {
+      for (i = 0; i < balls.length; i++) {
+        for (j = i + 1; j < balls.length; j++) {
+          b = balls[i]; o = balls[j];
+          var ex = (o.hx + o.dx) - (b.hx + b.dx), ey = (o.hy + o.dy) - (b.hy + b.dy);
+          var d = Math.hypot(ex, ey), gap = d - (b.r + o.r);
+          if (d === 0 || gap >= CONTACT) continue;
+          var cx = ex / d, cy = ey / d, push = (CONTACT - gap) / 2;
+          b.dx -= cx * push; b.dy -= cy * push; o.dx += cx * push; o.dy += cy * push;
+          var rv = (o.vx - b.vx) * cx + (o.vy - b.vy) * cy;
+          if (rv < 0) {
+            var imp = -rv * (1 + RESTITUTION) / 2;
+            var kick = Math.max(imp, 0.8), spin = rnd(-0.25, 0.25) * kick;
+            b.vx -= imp * cx - spin * cy; b.vy -= imp * cy + spin * cx;
+            o.vx += imp * cx + spin * cy; o.vy += imp * cy - spin * cx;
+            if (imp < 0.8) {
+              b.vx -= (0.8 - imp) * cx; b.vy -= (0.8 - imp) * cy;
+              o.vx += (0.8 - imp) * cx; o.vy += (0.8 - imp) * cy;
+            }
+            b.ang += rnd(-1.2, 1.2); o.ang += rnd(-1.2, 1.2);
+          }
+        }
+      }
+    }
+    balls.forEach(function (b) {
+      b.ax = Math.round(b.dx * 10) / 10; b.ay = Math.round(b.dy * 10) / 10;
+      b.el.style.transform = 'translate3d(' + b.ax + 'px,' + b.ay + 'px,0)';
+    });
+  }
+
+  /* ---- Kelp strand mode ---- */
+  var kelpOn = false, toggle = document.getElementById('kelp-toggle');
+  function stepKelp(t) {
+    var n = balls.length;
+    balls.forEach(function (b, i) {
+      var k = n - 1 - i, f = k / Math.max(1, n - 1);            // 0 at the holdfast (bottom), 1 at the tip
+      var amp = 1 / (0.6 + 0.4 * visc);
+      var x = amp * (6 + 34 * f) * Math.sin(t * 0.7 - k * 0.55);
+      var y = -f * 20 * amp * (0.5 + 0.5 * Math.sin(t * 0.45 - k * 0.25));
+      var rot = (3 + 4 * f) * Math.cos(t * 0.7 - k * 0.55);
+      b.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+    });
+  }
+  function setKelp(on) {
+    kelpOn = on;
+    document.body.classList.toggle('kelp-mode', on);
+    toggle.setAttribute('aria-checked', on ? 'true' : 'false');
+    try { localStorage.setItem('kelpMode', on ? '1' : '0'); } catch (e) {}
+    balls.forEach(function (b) { b.el.style.transform = ''; b.dx = b.dy = b.ax = b.ay = 0; });
+    initBalls();
+    if (on && reduce) stepKelp(0);
+  }
+  toggle.addEventListener('click', function () { setKelp(!kelpOn); });
+  var capToggle = document.getElementById('caption-toggle');
+  function setCaptions(on) {
+    document.body.classList.toggle('hide-captions', !on);
+    capToggle.setAttribute('aria-checked', on ? 'true' : 'false');
+    try { localStorage.setItem('captions', on ? '1' : '0'); } catch (e) {}
+    initBalls();
+  }
+  var storedCap = null;
+  try { storedCap = localStorage.getItem('captions'); } catch (e) {}
+  setCaptions(storedCap !== '0');
+  capToggle.addEventListener('click', function () { setCaptions(capToggle.getAttribute('aria-checked') !== 'true'); });
+  var viscSlider = document.getElementById('visc');
+  function setVisc(v) {
+    visc = Math.max(0.3, Math.min(3, v));
+    DRAG = BASE_DRAG * visc;
+    viscSlider.value = visc;
+    try { localStorage.setItem('viscosity', String(visc)); } catch (e) {}
+  }
+  var storedVisc = null;
+  try { storedVisc = parseFloat(localStorage.getItem('viscosity')); } catch (e) {}
+  setVisc(isNaN(storedVisc) || storedVisc === null ? 1 : storedVisc);
+  viscSlider.addEventListener('input', function () { setVisc(parseFloat(viscSlider.value)); });
+
+  /* ---- Aquarium seabed (scrollytelling) ---- */
+  var seabed = document.getElementById('seabed'), sbFar = document.getElementById('seabed-far'),
+      sbNear = document.getElementById('seabed-near'), depth = document.getElementById('depth');
+  function fillSand() {
+    var fs = parseFloat(getComputedStyle(document.getElementById('sand-front')).fontSize) || 12;
+    var n = Math.ceil(innerWidth / (fs * 0.6)) + 2, glyphs = "·.:,'`~;", back = '', front = '', seed = 7;
+    for (var i = 0; i < n; i++) {
+      seed = (seed * 9301 + 49297) % 233280;
+      front += glyphs.charAt(seed % glyphs.length);
+      seed = (seed * 9301 + 49297) % 233280;
+      back += (seed % 5 === 0) ? 'o' : glyphs.charAt(seed % glyphs.length);
+    }
+    document.getElementById('sand-front').textContent = front;
+    document.getElementById('sand-back').textContent = back;
+  }
+  function updateSeabed() {
+    var doc = document.documentElement, max = doc.scrollHeight - innerHeight;
+    var reveal = innerHeight * 0.6;
+    var p = max <= 0 ? 1 : Math.max(0, Math.min(1, (window.pageYOffset - (max - reveal)) / reveal));
+    var e = p * p * (3 - 2 * p);
+    sbFar.style.transform = 'translateY(' + ((1 - e) * 110).toFixed(1) + '%)';
+    sbNear.style.transform = 'translateY(' + ((1 - e) * 130).toFixed(1) + '%)';
+    depth.style.opacity = e.toFixed(2);
+  }
+  var sbTick = false;
+  function onScrollSeabed() {
+    if (sbTick) return; sbTick = true;
+    requestAnimationFrame(function () { sbTick = false; updateSeabed(); });
+  }
+  fillSand(); updateSeabed();
+  addEventListener('scroll', onScrollSeabed, { passive: true });
+  addEventListener('resize', function () { fillSand(); updateSeabed(); });
+  addEventListener('load', updateSeabed);
+  if (window.ResizeObserver) new ResizeObserver(onScrollSeabed).observe(document.body);
+
+  /* ---- Main loop ---- */
+  var last = performance.now(), acc = 0, ct = 0, wt = 0;
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    ct += dt; acc += dt; wt += dt / Math.pow(visc, 0.7);   // thicker water slows every rhythm
+    stepCritters(dt, wt);
+    if (kelpOn) stepKelp(wt); else if (FLOAT_BALLS) stepBalls(dt, ct);
+    if (acc > 1 / 24) { drawCaustics(wt * 0.8); acc = 0; }
+    requestAnimationFrame(frame);
+  }
+  sizeCaustics();
+  initBalls();
+  var storedKelp = null;
+  try { storedKelp = localStorage.getItem('kelpMode'); } catch (e) {}
+  if (storedKelp !== '0') setKelp(true);
+  drawCaustics(0);
+  var rt;
+  addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { sizeCaustics(); initBalls(); drawCaustics(ct * 0.8); }, 150);
+  });
+  addEventListener('load', initBalls);
+  if (reduce) {
+    stepCritters(0, 0);
+  } else {
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+<script>
 // Force autoplay for all project video bubbles
 document.addEventListener('DOMContentLoaded', function() {
   var videos = document.querySelectorAll('.project-circle video.circle-thumb');
@@ -923,7 +1115,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div>
               <div class="intro-name">Océane Boulais</div>
               <div class="intro-pronouns" style="font-size: 12px; color: #666; margin-top: 2px;">they/she</div>
-              <div class="intro-title">Ph.D. Candidate Explorer|Engineer|Maker|Artist <a href="https://mpl.ucsd.edu/" target="_blank" rel="noopener">Scripps Institution of Oceanography</a></div>
+              <div class="intro-title">Ph.D. Candidate<br><span class="roles">Ocean Scientist ⊹ ࣪ Engineer ⊹ ࣪ Maker ⊹ ࣪ Artist</span> <a href="https://mpl.ucsd.edu/" target="_blank" rel="noopener">Scripps Institution of Oceanography</a></div>
             </div>
           </div>
 
@@ -933,15 +1125,7 @@ document.addEventListener('DOMContentLoaded', function() {
           </button>
           <div class="intro-content" id="introContent">
             <p>
-              As a Ph.D. candidate in the Thode <a href="https://oceaneboulais.github.io/TEAL-site/TEAL_website/index.html" target="_blank" rel="noopener">Environmental Acoustics Lab</a> within the Marine Physical Laboratory at the University of California San Diego, my research currently focuses on coastal ecosystem monitoring, coral reef restoration, marine bioacoustic analysis leveraging unsupervised machine learning and deep learning. A tinkerer at heart, I find interdisciplinary approaches most effective at tackling complex environmental challenges. In a prior season, I was in the <a href="https://www.media.mit.edu/groups/responsive-environments/overview/" target="_blank" rel="noopener">Responsive Environments group at the MIT Media Lab</a> and before that, a Research Engineer at NOAA's Southeast Fisheries Science Center using computer vision and baited habitat cameras to quantify commercial fishery change in the Gulf of Mexico.
-
-            <p>
-              <!-- In a prior season, I was in the Responsive Environments group at the MIT Media Lab and before that, a Research Engineer at NOAA's Southeast Fisheries Science Center using deep learning to understand the impact of commercial fisheries on humans and the Gulf of Mexico ecosystem. -->
-            </p>
-            <p>
-              If not in the field collecting data on reefs or diving into a sea of code, you'll probably find me improv jamming with friends on vocals, flute or a number of percussive modalaties. As a science communicator, I also love to think about ways we can make science more accessible via somatic immersion and community gatherings, constantly seeking novel ways to share our beautiful blue planet's stories.
-            </p>
-            <p> If something on this page resonates, I'd love to hear from you. Thanks for stopping by!
+              Ahoy sailor ⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖ welcome to this corner of the internet! I'm Oc, a Ph.D. candidate in the Thode <a href="https://oceaneboulais.github.io/TEAL-site/TEAL_website/index.html" target="_blank" rel="noopener">Environmental Acoustics Lab</a> at UC San Diego's Marine Physical Laboratory, using unsupervised and deep learning to listen in on coastal ecosystems, restore coral reefs, and decode marine bioacoustics, with a current focus on cetaceans. A tinkerer at heart, I believe interdisciplinary approaches tackle complex environmental challenges best. Before this, I was in the <a href="https://www.media.mit.edu/groups/responsive-environments/overview/" target="_blank" rel="noopener">Responsive Environments group at the MIT Media Lab</a> and a Machine Learning Research Engineer at NOAA's Southeast Fisheries Science Center, using computer vision and baited habitat cameras to track commercial fishery change in the Gulf of Mexico. When I'm not collecting data on reefs or diving into a sea of code, I'm improvising with friends on vocals, flute, and percussion, and dreaming up ways to make science more accessible through somatic immersion and community gatherings that share our blue planet's stories. If something here resonates, I'd love to hear from you! 𓂃 ོ☼𓂃
             </p>
           </div>
         </div>
